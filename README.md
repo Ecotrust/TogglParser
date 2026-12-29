@@ -1,7 +1,22 @@
 # TogglParser
 Scripts to ingest Toggl reports and export Luna Hours
 
-## Installation
+## Run with Python 3
+
+From the repository root, run the converter with a detailed Toggl CSV export.
+This command uses only the Python standard library. It does not require Django,
+a database, or a virtual machine.
+
+```sh
+python3 -m parse report.csv
+python3 -m parse report.csv "Luna hours.csv"
+```
+
+The first command writes `report.out.csv` beside the input. The second chooses
+a different output file. An existing output file will be overwritten.
+Run the standalone tests with `python3 -m unittest parse.tests`.
+
+## Optional Django installation
 ### Requirements
 * Vagrant
 * Virtualbox
@@ -49,7 +64,7 @@ python manage.py migrate
 * In the top right corner, click the 'download' icon (a down arrow pointing at a line)
    * Select 'Download CSV'
    
-## Generating your 'Luna-Friendly' Spreadsheet
+## Generating your 'Luna-Friendly' Spreadsheet with Django
 * Move or copy your downloaded report to the 'input' folder in your cloned git repository (on your host machine)
 * open up your terminal inside your VM (`vagrant ssh` in the 'Get Code...' step)
 * Activate your virtual environment in your VM
